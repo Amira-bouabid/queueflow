@@ -4,8 +4,8 @@ import {
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 
-// Chaque file d'attente = une "room" Socket.io : seuls les clients
-// qui suivent cette file reçoivent ses mises à jour.
+// Une room Socket.io par file : seuls les écrans qui suivent
+// cette file reçoivent ses mises à jour.
 @WebSocketGateway({ cors: { origin: '*' } })
 export class QueueGateway {
   @WebSocketServer() server: Server;
@@ -20,7 +20,7 @@ export class QueueGateway {
     client.leave(`queue:${queueId}`);
   }
 
-  broadcast(queueId: number, tickets: unknown[]) {
-    this.server.to(`queue:${queueId}`).emit('queue:update', { queueId, tickets });
+  broadcast(queueId: number, state: unknown) {
+    this.server.to(`queue:${queueId}`).emit('queue:update', { queueId, state });
   }
 }
